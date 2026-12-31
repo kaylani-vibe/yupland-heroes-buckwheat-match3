@@ -722,6 +722,7 @@ app.addEventListener('click',event=>{
     rating = action === 'rating-crowns' ? 'crowns' : 'grecha';
     if(embedded&&action==='rating')loadRating();
     render();
+    app.querySelector(".rating-results").scrollTop = 0;
     app.querySelector(`.rating-metrics [data-action="rating-${rating}"]`).focus();
     return;
   }

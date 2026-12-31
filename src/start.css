@@ -133,7 +133,7 @@ p.wallet-status {
 .start-action-rating { background-position-x: 77.5%; }
 
 /* Shared oak panel; leaderboard styles remain scoped to this window. */
-.rating-content { padding: clamp(105px, 31cqw, 130px) 8% 11%; }
+.rating-content { padding: clamp(105px, 31cqw, 130px) 8% min(10dvh, 80px); }
 .rating-content h2 { font-size: clamp(30px, 10cqw, 42px); }
 .green-rating .rating-metrics { display: flex; gap: 6px; }
 .green-rating .rating-metrics button {
@@ -304,8 +304,8 @@ p.wallet-status {
   .green-exit .start-content > .start-play { grid-column:2;grid-row:2; }
   .green-exit .exit-confirm { grid-column:2;grid-row:3;margin:0;width:100%; }
 }
-@media(orientation:portrait) and (max-height:650px){
-  .green-rating .rating-content { padding:90px 8% 27px; }
+@media (orientation: portrait) and (max-height: 650px), (min-height: 501px) and (max-height: 650px){
+  .green-rating .rating-content { padding:min(90px, 18dvh) 8% 10dvh; }
   .green-rating .start-divider { height:32px;margin:-4px auto -2px; }
   .green-rating .rating-metrics button { min-height:34px;font-size:17px; }
   .green-rating .rating-subtitle { margin:6px 0;font-size:12px; }
@@ -412,4 +412,28 @@ p.wallet-status {
 @media (orientation: landscape) and (max-height: 500px) {
   .site-demo-start .start-content > .site-demo-note { grid-row: 3; margin: 0; }
   .site-demo-start .start-content > .start-play { grid-row: 2; }
+}
+
+/* Keep the artwork and controls stationary while the standings scroll. */
+.green-rating { overflow: clip; }
+.green-rating .rating-content {
+  display: grid;
+  max-height: inherit;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto auto auto minmax(0, 1fr) auto;
+}
+.green-rating .rating-results {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y pinch-zoom;
+  scrollbar-width: thin;
+  scrollbar-color: #b6bc6d transparent;
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .green-rating .rating-content {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto 1fr auto;
+  }
+  .green-rating .rating-results { align-self: stretch; }
 }
